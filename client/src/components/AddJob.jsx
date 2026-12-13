@@ -19,48 +19,64 @@ import { Button } from "./ui/button";
 
 import CompanyFolder from "./CompanyFolder";
 import { Textarea } from "./ui/textarea";
-import { Sparkles } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
+
+const EMPTY_FIELDS = { title: "", company: "", location: "", experience: "" };
 
 const AddJob = ({ trigger }) => {
-  const [loading, setLoading] = useState(false);
+  const [fields, setFields] = useState(EMPTY_FIELDS);
+  const [description, setDescription] = useState("");
+
+  const [generating, setGenerating] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
+  const [generateError, setGenerateError] = useState(null);
   const [error, setError] = useState(null);
 
   // control dialog open state so we can close it programmatically
   const [open, setOpen] = useState(false);
-
-  // controlled description so we can programmatically set it after generation
-  const [description, setDescription] = useState("");
 
   const navigate = useNavigate();
 
   // set backend base URL via Vite env var (create .env with VITE_API_URL) or fallback
   const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-  const handleAddFolder = () => {
-    console.log("Add folder clicked");
+  const canGenerate = fields.title.trim() && fields.company.trim();
+  const hasDescription = description.trim().length > 0;
+  const busy = generating || submitting;
+
+  const setField = (e) => {
+    const { name, value } = e.target;
+    setFields((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleLoadJD = async () => {
+  const resetForm = () => {
+    setFields(EMPTY_FIELDS);
+    setDescription("");
+    setConfirmReplace(false);
+    setGenerateError(null);
     setError(null);
-    // read current form values
-    const title = document.getElementById("title")?.value?.trim();
-    const company = document.getElementById("company")?.value?.trim();
-    const location = document.getElementById("location")?.value?.trim();
-    const experience = document.getElementById("experience")?.value?.trim();
+  };
 
-    if (!title || !company) {
-      setError("Title and Company are required to generate a JD.");
-      return;
-    }
+  const handleOpenChange = (next) => {
+    setOpen(next);
+    if (!next) resetForm();
+  };
+
+  const generateJD = async () => {
+    setConfirmReplace(false);
+    setGenerateError(null);
+
+    const body = Object.fromEntries(
+      Object.entries(fields).map(([k, v]) => [k, v.trim()]),
+    );
 
     try {
-      setLoading(true);
+      setGenerating(true);
       const res = await fetch(`${API_BASE}/api/jobs/generate-jd`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ title, company, location, experience }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
       });
 
       const payload = await res.json();
@@ -71,44 +87,49 @@ const AddJob = ({ trigger }) => {
         );
       }
 
-      // populate description textarea
       setDescription(payload.description || "");
     } catch (err) {
       console.error(err);
-      setError(
-        err.message || "An unexpected error occurred while generating JD",
+      setGenerateError(
+        err.message || "Couldn't generate a description. Try again.",
       );
     } finally {
-      setLoading(false);
+      setGenerating(false);
     }
+  };
+
+  const handleGenerateClick = () => {
+    if (!canGenerate || generating) return;
+    // never silently overwrite text the user wrote or already generated
+    if (hasDescription) {
+      setConfirmReplace(true);
+      return;
+    }
+    generateJD();
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
 
-    const formData = new FormData(e.target);
     const jobData = {
-      title: formData.get("title"),
-      company: formData.get("company"),
-      location: formData.get("location"), // added
-      experience: formData.get("experience"), // added
-      description: description || formData.get("description"),
+      title: fields.title.trim(),
+      company: fields.company.trim(),
+      location: fields.location.trim(),
+      experience: fields.experience.trim(),
+      description: description.trim(),
     };
 
-    // Basic client-side validation
     if (!jobData.title || !jobData.company || !jobData.description) {
       setError("Title, company and description are required.");
       return;
     }
 
     try {
-      setLoading(true);
+      setSubmitting(true);
       const res = await fetch(`${API_BASE}/api/jobs/create`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(jobData),
       });
 
@@ -120,11 +141,6 @@ const AddJob = ({ trigger }) => {
         throw new Error(msg + details);
       }
 
-      // Success - reset form, close dialog and redirect to new job details
-      e.target.reset();
-      setDescription("");
-
-      // try to get created id from response
       const newId =
         payload?.job?._id ||
         payload?.job?.id ||
@@ -132,115 +148,218 @@ const AddJob = ({ trigger }) => {
         payload?.id ||
         null;
 
-      // close dialog
-      setOpen(false);
+      handleOpenChange(false);
 
       if (newId) {
-        // navigate to job details page (adjust path if your route differs)
         navigate(`/jobs/${newId}`);
       } else {
         alert("Job created successfully.");
-        console.log("Created job:", payload.job || payload);
       }
     } catch (err) {
       console.error(err);
       setError(err.message || "An unexpected error occurred");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
-
-    // console.log("Job Data:", jobData);
   };
+
+  const aiHint = canGenerate
+    ? "Uses the title, company, location and experience you entered above."
+    : "Add a job title and company first, then AI can draft this for you.";
 
   return (
     <div>
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
-          {trigger ?? <CompanyFolder variant="add" onClick={handleAddFolder} />}
+          {trigger ?? <CompanyFolder variant="add" />}
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[600px]">
-          <form onSubmit={handleSubmit}>
-            <DialogHeader className={"mb-8"}>
-              <DialogTitle className={"text-2xl"}>Add Job</DialogTitle>
-              <DialogDescription className={"max-w-[60%]"}>
-                Add a job position, enter the job description or load one using
-                AI
+        <DialogContent className="scrollbar-hide max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[600px]">
+          <form onSubmit={handleSubmit} noValidate>
+            <DialogHeader className="mb-5">
+              <DialogTitle className="text-2xl">Add Job</DialogTitle>
+              <DialogDescription className="sm:max-w-[80%]">
+                Fill in the role details, then write the description yourself
+                or let AI draft it for you.
               </DialogDescription>
             </DialogHeader>
-            {error && <p className="mb-4 text-sm text-red-500">{error}</p>}
 
-            {/* Title + Company in one row; Location + Experience in one row */}
             <div className="grid gap-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="grid gap-3">
-                  <Label htmlFor="title">Job Title</Label>
+                <div className="grid gap-2">
+                  <Label htmlFor="title">
+                    Job Title <span className="text-primary">*</span>
+                  </Label>
                   <Input
                     id="title"
                     name="title"
-                    defaultValue=""
-                    placeholder="Job Title"
+                    value={fields.title}
+                    onChange={setField}
+                    placeholder="e.g. Senior Doctor"
                     required
+                    aria-required="true"
                   />
                 </div>
-                <div className="grid gap-3">
-                  <Label htmlFor="company">Company</Label>
+                <div className="grid gap-2">
+                  <Label htmlFor="company">
+                    Company <span className="text-primary">*</span>
+                  </Label>
                   <Input
                     id="company"
                     name="company"
-                    defaultValue=""
-                    placeholder="Company Name"
+                    value={fields.company}
+                    onChange={setField}
+                    placeholder="Company name"
                     required
+                    aria-required="true"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   <Label htmlFor="location">Location</Label>
                   <Input
                     id="location"
                     name="location"
-                    defaultValue=""
+                    value={fields.location}
+                    onChange={setField}
                     placeholder="City, Remote, or Office location"
                   />
                 </div>
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   <Label htmlFor="experience">Experience</Label>
                   <Input
                     id="experience"
                     name="experience"
-                    defaultValue=""
+                    value={fields.experience}
+                    onChange={setField}
                     placeholder="e.g. 0-1 years, 2-4 years, Senior"
                   />
                 </div>
               </div>
 
-              <div className="grid gap-3">
-                <Label htmlFor="description">Job Description</Label>
+              <div className="grid gap-2">
+                <Label htmlFor="description">
+                  Job Description <span className="text-primary">*</span>
+                </Label>
+
+                {/* AI drafting panel, placed where the description goes */}
+                <div
+                  className="border-primary/25 bg-primary/5 rounded-lg border p-3"
+                  aria-live="polite"
+                >
+                  {confirmReplace ? (
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-sm">
+                        Replace your current description with a new AI draft?
+                      </p>
+                      <div className="flex shrink-0 gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setConfirmReplace(false)}
+                        >
+                          Keep mine
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary"
+                          onClick={generateJD}
+                          autoFocus
+                        >
+                          Replace
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-start gap-3">
+                        <span className="bg-primary/15 text-primary mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md">
+                          <Sparkles className="size-4" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <p className="text-sm font-medium">
+                            {generating
+                              ? "Drafting your job description…"
+                              : "Draft the description with AI"}
+                          </p>
+                          <p
+                            id="ai-jd-hint"
+                            className="text-muted-foreground text-xs"
+                          >
+                            {aiHint}
+                          </p>
+                        </div>
+                      </div>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary shrink-0 bg-white"
+                        onClick={handleGenerateClick}
+                        disabled={!canGenerate || busy}
+                        aria-describedby="ai-jd-hint"
+                        title={
+                          canGenerate
+                            ? undefined
+                            : "Enter a job title and company to enable"
+                        }
+                      >
+                        {generating ? (
+                          <Loader2 className="animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Sparkles aria-hidden="true" />
+                        )}
+                        {generating
+                          ? "Generating…"
+                          : hasDescription
+                            ? "Regenerate"
+                            : "Generate with AI"}
+                      </Button>
+                    </div>
+                  )}
+                  {generateError && (
+                    <p role="alert" className="text-destructive mt-2 text-xs">
+                      {generateError}
+                    </p>
+                  )}
+                </div>
+
                 <Textarea
                   id="description"
                   name="description"
-                  placeholder="Enter the job description manually or load one using AI"
+                  placeholder="Write the responsibilities, requirements and benefits, or generate a draft above and edit it here."
                   required
-                  className={"mb-6 h-40"}
+                  aria-required="true"
+                  aria-busy={generating}
+                  readOnly={generating}
+                  className={`h-36 resize-y ${generating ? "animate-pulse opacity-60" : ""}`}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
             </div>
 
-            <DialogFooter>
-              {/* Load JD is a button (not submit) and disabled while loading */}
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleLoadJD}
-                disabled={loading}
-              >
-                {loading ? "Loading…" : "Load JD"} <Sparkles />
-              </Button>
-              <Button type="submit" disabled={loading}>
-                Add Job
+            {error && (
+              <p role="alert" className="text-destructive mt-4 text-sm">
+                {error}
+              </p>
+            )}
+
+            <DialogFooter className="mt-6">
+              <DialogClose asChild>
+                <Button type="button" variant="ghost">
+                  Cancel
+                </Button>
+              </DialogClose>
+              <Button type="submit" disabled={busy}>
+                {submitting && (
+                  <Loader2 className="animate-spin" aria-hidden="true" />
+                )}
+                {submitting ? "Adding…" : "Add Job"}
               </Button>
             </DialogFooter>
           </form>
