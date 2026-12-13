@@ -173,9 +173,9 @@ const AddJob = ({ trigger }) => {
         <DialogTrigger asChild>
           {trigger ?? <CompanyFolder variant="add" />}
         </DialogTrigger>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[600px]">
+        <DialogContent className="scrollbar-hide max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[600px]">
           <form onSubmit={handleSubmit} noValidate>
-            <DialogHeader className="mb-6">
+            <DialogHeader className="mb-5">
               <DialogTitle className="text-2xl">Add Job</DialogTitle>
               <DialogDescription className="sm:max-w-[80%]">
                 Fill in the role details, then write the description yourself
@@ -336,7 +336,7 @@ const AddJob = ({ trigger }) => {
                   aria-required="true"
                   aria-busy={generating}
                   readOnly={generating}
-                  className={`h-48 resize-y ${generating ? "animate-pulse opacity-60" : ""}`}
+                  className={`h-36 resize-y ${generating ? "animate-pulse opacity-60" : ""}`}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
