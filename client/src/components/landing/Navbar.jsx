@@ -8,9 +8,7 @@ const Navbar = () => {
     <header className="w-full py-6">
       <nav className="container mx-auto flex items-center justify-between px-4">
         <div className="flex items-baseline gap-4">
-          <Link to="/" className="text-xl font-semibold">
-            <Logo className={"text-xl"} />
-          </Link>
+          <Logo className="text-xl" />
 
           <ul className="hidden items-center gap-6 text-sm text-slate-700 md:flex">
             <li>

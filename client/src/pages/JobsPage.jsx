@@ -1,20 +1,24 @@
 import React from "react";
+
 import JobList from "@/components/JobList";
-import PageHeader from "@/layouts/PageHeader";
+import TopBar from "@/components/TopBar";
 
 const JobsPage = () => {
   return (
-    <div>
-      <PageHeader>
-        <h1 className="text-2xl font-bold">All Jobs</h1>
-        <p className="text-sm text-gray-400">
-          Manage your recruitment pipelines and candidates.
-        </p>
-      </PageHeader>
-      <section className="px-8 py-2">
+    <>
+      <TopBar crumbs={[{ label: "Jobs" }]} />
+      <div className="flex flex-col gap-6 px-5 py-6 md:px-7">
+        <header>
+          <h1 className="text-ink m-0 text-[32px] leading-tight font-semibold">
+            Jobs
+          </h1>
+          <p className="text-ink-muted mt-1 text-sm">
+            Every open role and how many resumes it has.
+          </p>
+        </header>
         <JobList />
-      </section>
-    </div>
+      </div>
+    </>
   );
 };
 

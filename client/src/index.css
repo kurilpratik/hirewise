@@ -8,6 +8,30 @@
 @theme {
   --font-poppins: "Poppins", sans-serif;
   --font-faustina: "Faustina", serif;
+
+  /* Dashboard palette (shared with the landing page's cream + periwinkle) */
+  --color-ink: #1c1810;
+  --color-ink-soft: #3a362c;
+  --color-ink-muted: #5e5a4e;
+  --color-line: #ece8dc;
+  --color-line-strong: #dcd7c8;
+  --color-cream: #fffdf3;
+  --color-cream-deep: #fbfaf5;
+  --color-chip: #f4f1e6;
+  --color-nav-active: #fff4cc;
+  --color-brand: #4c57cf;
+  --color-brand-hover: #3a44a8;
+  --color-brand-tint: #eef0fe;
+  --color-brand-wash: #f7f8ff;
+  --color-brand-bar: #7480f0;
+  --color-match: #1d6b43;
+  --color-match-bar: #2e8b5a;
+  --color-match-tint: #e3f3ea;
+  --color-warn: #8a4b00;
+  --color-warn-icon: #b07a2a;
+  --color-warn-tint: #fdf0d8;
+  --color-warn-wash: #fffaee;
+  --color-warn-line: #f3ddb0;
 }
 
 :root {

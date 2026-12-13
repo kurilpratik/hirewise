@@ -1,8 +1,6 @@
 import React from "react";
 import CTAButtons from "./CTAButtons";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-
 const Hero = () => {
   return (
     <section className="py-12">

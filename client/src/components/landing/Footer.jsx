@@ -2,7 +2,7 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="bg-base w-full px-6 py-20 md:px-12 lg:px-24">
+    <footer className="w-full px-6 py-20 md:px-12 lg:px-24">
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
         {/* Left: Heading */}
         <div>
@@ -38,7 +38,7 @@ const Footer = () => {
 
               <div className="space-y-1 pt-4 text-neutral-700">
                 <p>Phone</p>
-                <a href="#" className="hover:underline">
+                <a href="tel:+42552315322" className="hover:underline">
                   +42 55 231 5322
                 </a>
               </div>

@@ -21,7 +21,7 @@ import CompanyFolder from "./CompanyFolder";
 import { Textarea } from "./ui/textarea";
 import { Sparkles } from "lucide-react";
 
-const AddJob = () => {
+const AddJob = ({ trigger }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -156,7 +156,7 @@ const AddJob = () => {
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <CompanyFolder variant="add" onClick={handleAddFolder} />
+          {trigger ?? <CompanyFolder variant="add" onClick={handleAddFolder} />}
         </DialogTrigger>
         <DialogContent className="sm:max-w-[600px]">
           <form onSubmit={handleSubmit}>

@@ -14,9 +14,12 @@ const ParallaxImage = () => {
 
       {/* Optional overlay content */}
       <div className="relative z-10 flex h-full items-center justify-center">
-        <h1 className="text-4xl font-semibold text-white sm:text-8xl">
+        <p
+          aria-hidden="true"
+          className="text-4xl font-semibold text-white sm:text-8xl"
+        >
           HireWise
-        </h1>
+        </p>
       </div>
     </div>
   );

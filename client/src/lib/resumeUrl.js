@@ -27,11 +27,12 @@ export function resolveResumeUrl(resumePath, apiBase = "") {
   return `${base}${relative}`;
 }
 
-/** File name to show for a stored resumePath. */
+/** File name to show for a stored resumePath, without the upload timestamp prefix. */
 export function resumeFileName(resumePath) {
   const name = String(resumePath || "")
     .split(/[\\/]/)
-    .pop();
+    .pop()
+    .replace(/^\d{10,}-/, "");
   try {
     return decodeURIComponent(name);
   } catch {
