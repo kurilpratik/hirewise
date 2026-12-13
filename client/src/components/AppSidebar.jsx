@@ -43,7 +43,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="inset" className="bg-cream px-2 py-4">
-      <SidebarHeader className="pr-2 pl-5">
+      <SidebarHeader className="pr-2 pl-12">
         <Logo className="text-[22px]" />
       </SidebarHeader>
 
