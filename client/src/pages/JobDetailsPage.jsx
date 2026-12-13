@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { Upload } from "lucide-react";
 
+import Stat from "@/components/Stat";
 import TopBar from "@/components/TopBar";
 import CandidateTable from "@/components/job/CandidateTable";
 import CandidatePreview from "@/components/job/CandidatePreview";
@@ -19,35 +20,6 @@ const statusPill = {
   active: "bg-match-tint text-match",
   open: "bg-match-tint text-match",
 };
-
-function Stat({ label, value, tone }) {
-  return (
-    <div
-      className={cn(
-        "rounded-[10px] border px-3.5 py-3",
-        tone === "warn" ? "border-warn-line bg-warn-wash" : "border-line",
-      )}
-    >
-      <dt
-        className={cn(
-          "text-xs",
-          tone === "warn" ? "text-warn" : "text-ink-muted",
-        )}
-      >
-        {label}
-      </dt>
-      <dd
-        className={cn(
-          "font-faustina mt-0.5 text-[26px] leading-tight font-semibold",
-          tone === "match" && "text-match",
-          tone === "warn" && "text-warn",
-        )}
-      >
-        {value}
-      </dd>
-    </div>
-  );
-}
 
 const tabCls =
   "text-ink-muted data-[state=active]:text-ink data-[state=active]:border-ink -mb-px border-b-2 border-transparent py-2.5 text-sm font-medium";
