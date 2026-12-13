@@ -25,7 +25,12 @@ router.get("/:id", getJob);
 router.post("/:id/generate-skills", async (req, res) => {
   try {
     const { id } = req.params;
-    const result = await generateAndSaveSkillsJob(id, req.body);
+    const result = await generateAndSaveSkillsJob(id, req.body || {});
+    if (!result.success) {
+      const message = result.error?.message || "Skill generation failed";
+      const code = /not found/i.test(message) ? 404 : 502;
+      return res.status(code).json({ success: false, message });
+    }
     return res.status(200).json(result);
   } catch (err) {
     console.error("generate-skills error:", err);
