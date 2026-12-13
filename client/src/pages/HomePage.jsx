@@ -60,17 +60,19 @@ const HomePage = () => {
 
   return (
     <>
-      <TopBar crumbs={[{ label: "Overview" }]} />
+      <TopBar
+        heading={
+          <>
+            <h1 className="text-ink m-0 text-[28px] leading-tight font-semibold">
+              {greeting()}, Shambhavi
+            </h1>
+            <p className="text-ink-muted mt-0.5 text-sm">
+              Here’s what’s happening across your hiring pipelines.
+            </p>
+          </>
+        }
+      />
       <div className="flex flex-col gap-6 px-5 py-6 md:px-7">
-        <header>
-          <h1 className="text-ink m-0 text-[32px] leading-tight font-semibold">
-            {greeting()}, Shambhavi
-          </h1>
-          <p className="text-ink-muted mt-1 text-sm">
-            Here’s what’s happening across your hiring pipelines.
-          </p>
-        </header>
-
         {error ? (
           <p className="text-warn text-sm">Couldn’t load your jobs: {error}</p>
         ) : !jobs ? (

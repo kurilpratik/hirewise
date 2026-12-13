@@ -134,38 +134,43 @@ function JobSearch() {
 /**
  * Top bar of every dashboard page.
  * crumbs: [{ label, to? }] — the last one is the current page.
+ * heading: shown in place of the breadcrumbs (e.g. the Overview greeting).
  */
-export default function TopBar({ crumbs = [], actions }) {
+export default function TopBar({ crumbs = [], heading, actions }) {
   return (
     <div className="border-line flex flex-wrap items-center gap-3 border-b px-5 py-3.5 md:px-7">
       <SidebarTrigger className="md:hidden" />
-      <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
-        <ol className="text-ink-muted flex flex-wrap items-center gap-2 text-[13px]">
-          {crumbs.map((c, i) => {
-            const last = i === crumbs.length - 1;
-            return (
-              <li
-                key={`${c.label}-${i}`}
-                className={`items-center gap-2 ${last ? "flex" : "hidden sm:flex"}`}
-              >
-                {last || !c.to ? (
-                  <span
-                    aria-current={last ? "page" : undefined}
-                    className={last ? "text-ink font-medium" : undefined}
-                  >
-                    {c.label}
-                  </span>
-                ) : (
-                  <Link to={c.to} className="hover:text-ink">
-                    {c.label}
-                  </Link>
-                )}
-                {!last && <span aria-hidden="true">/</span>}
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
+      {heading ? (
+        <div className="min-w-0 flex-1">{heading}</div>
+      ) : (
+        <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+          <ol className="text-ink-muted flex flex-wrap items-center gap-2 text-[13px]">
+            {crumbs.map((c, i) => {
+              const last = i === crumbs.length - 1;
+              return (
+                <li
+                  key={`${c.label}-${i}`}
+                  className={`items-center gap-2 ${last ? "flex" : "hidden sm:flex"}`}
+                >
+                  {last || !c.to ? (
+                    <span
+                      aria-current={last ? "page" : undefined}
+                      className={last ? "text-ink font-medium" : undefined}
+                    >
+                      {c.label}
+                    </span>
+                  ) : (
+                    <Link to={c.to} className="hover:text-ink">
+                      {c.label}
+                    </Link>
+                  )}
+                  {!last && <span aria-hidden="true">/</span>}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      )}
       {actions}
       <JobSearch />
       <AddJob
