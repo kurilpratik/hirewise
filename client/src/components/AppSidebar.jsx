@@ -1,98 +1,119 @@
-import { FlameIcon, Home, LaptopMinimalIcon, LogOutIcon } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { BarChart3, BriefcaseBusiness, Home, Users } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarHeader,
   SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
 import Logo from "@/components/Logo";
-import { Link, useLocation } from "react-router-dom";
-
 import Tokens from "./Tokens";
+import { getJSON } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
-// Menu items.
-const items = [
-  {
-    title: "Home",
-    url: "/home",
-    icon: Home,
-  },
-  {
-    title: "Jobs",
-    url: "/jobs",
-    icon: LaptopMinimalIcon,
-  },
-  {
-    title: "Stats",
-    url: "#",
-    icon: FlameIcon,
-  },
+const CURRENT_USER = { name: "Shambhavi Rajpoot", role: "HR · KPMG" };
+
+const navItems = [
+  { title: "Overview", url: "/home", icon: Home },
+  { title: "Jobs", url: "/jobs", icon: BriefcaseBusiness, countKey: "jobs" },
+  { title: "Candidates", icon: Users, soon: true },
+  { title: "Insights", icon: BarChart3, soon: true },
 ];
 
+const isActive = (pathname, url) =>
+  pathname === url ||
+  (url === "/jobs" &&
+    (pathname.startsWith("/jobs/") || pathname.startsWith("/applications/")));
+
 export function AppSidebar() {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [counts, setCounts] = useState({});
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    getJSON("/api/jobs?page=1&limit=1", { signal: ctrl.signal })
+      .then((data) => setCounts({ jobs: data.meta?.total }))
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, []);
 
   return (
-    <Sidebar className="px-4 pb-2">
-      <SidebarHeader>
-        <Logo />
-        <h3 className="mt-4 text-3xl font-semibold">
-          Good morning,
-          <br />
-          <span className="font-bold">Shambhavi</span>!
-        </h3>
+    <Sidebar variant="inset" className="bg-cream px-2 py-4">
+      <SidebarHeader className="px-2">
+        <Logo className="text-[22px]" />
       </SidebarHeader>
-      <SidebarContent className="mt-6">
-        <SidebarGroup>
-          {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => {
-                // Check if the current path matches the item URL
-                // For "/jobs", also match "/jobs/:id" paths
-                const isActive =
-                  location.pathname === item.url ||
-                  (item.url === "/jobs" &&
-                    location.pathname.startsWith("/jobs/"));
 
+      <SidebarContent className="mt-6">
+        <nav aria-label="Main">
+          <SidebarMenu className="gap-1 px-2">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const base =
+                "flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm";
+
+              if (item.soon) {
                 return (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild size="lg" isActive={isActive}>
-                      <Link to={item.url}>
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </Link>
-                    </SidebarMenuButton>
+                    <span
+                      aria-disabled="true"
+                      className={cn(base, "text-ink-muted cursor-default")}
+                    >
+                      <Icon className="size-[18px]" aria-hidden="true" />
+                      {item.title}
+                      <span className="bg-chip ml-auto rounded-full px-2 py-0.5 text-[11px]">
+                        Soon
+                      </span>
+                    </span>
                   </SidebarMenuItem>
                 );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+              }
+
+              const active = isActive(pathname, item.url);
+              const count = item.countKey ? counts[item.countKey] : undefined;
+              return (
+                <SidebarMenuItem key={item.title}>
+                  <Link
+                    to={item.url}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      base,
+                      active
+                        ? "bg-nav-active text-ink font-medium"
+                        : "text-ink-muted hover:bg-chip hover:text-ink",
+                    )}
+                  >
+                    <Icon className="size-[18px]" aria-hidden="true" />
+                    {item.title}
+                    {typeof count === "number" && (
+                      <span className="text-ink-muted ml-auto text-xs font-normal">
+                        {count}
+                      </span>
+                    )}
+                  </Link>
+                </SidebarMenuItem>
+              );
+            })}
+          </SidebarMenu>
+        </nav>
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem className="mb-4">
-            <Tokens consumed={39000} total={100000} />
-          </SidebarMenuItem>
-          <SidebarMenuItem className="mb-2 flex items-center gap-1.5">
-            <div className="bg-primary text-primary-foreground flex h-10 w-10 items-center justify-center rounded-4xl">
-              SR
+
+      <SidebarFooter className="gap-4 px-2">
+        <Tokens consumed={39000} total={100000} />
+        <div className="flex items-center gap-2.5 px-1">
+          <div className="bg-brand flex size-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold text-white">
+            SR
+          </div>
+          <div className="min-w-0">
+            <div className="text-ink truncate text-[13px] font-medium">
+              {CURRENT_USER.name}
             </div>
-            <div>
-              <h3 className="font-bold">Shambhavi Rajpoot</h3>
-              <p className="text-xs">HR, KPMG</p>
-            </div>
-            <LogOutIcon className="h-4 cursor-pointer text-red-400" />
-          </SidebarMenuItem>
-        </SidebarMenu>
+            <div className="text-ink-muted text-xs">{CURRENT_USER.role}</div>
+          </div>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

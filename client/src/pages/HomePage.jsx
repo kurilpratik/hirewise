@@ -1,29 +1,42 @@
+import React from "react";
+
 import CompanyFolders from "@/components/CompanyFolders";
 import JobList from "@/components/JobList";
-import { Separator } from "@/components/ui/separator";
-import PageHeader from "@/layouts/PageHeader";
-import React from "react";
+import TopBar from "@/components/TopBar";
+
+const greeting = () => {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 18) return "Good afternoon";
+  return "Good evening";
+};
 
 const HomePage = () => {
   return (
     <>
-      <PageHeader>
-        <h1 className="text-2xl font-bold">Your Workspace</h1>
-        <p className="text-sm text-gray-400">
-          Manage your recruitment pipelines and candidates.
-        </p>
-      </PageHeader>
-      <section className="px-8">
-        <section className="pt-4 pb-8">
-          <h3 className="font-poppins pb-8 uppercase">Company Folders</h3>
+      <TopBar crumbs={[{ label: "Overview" }]} />
+      <div className="flex flex-col gap-8 px-5 py-6 md:px-7">
+        <header>
+          <h1 className="text-ink m-0 text-[32px] leading-tight font-semibold">
+            {greeting()}, Shambhavi
+          </h1>
+          <p className="text-ink-muted mt-1 text-sm">
+            Here’s what’s happening across your hiring pipelines.
+          </p>
+        </header>
+        <section className="flex flex-col gap-4">
+          <h2 className="font-poppins! text-ink text-[15px] font-semibold">
+            Companies
+          </h2>
           <CompanyFolders />
         </section>
-        <Separator />
-        <section>
-          <h3 className="font-poppins pt-4 pb-8 uppercase">Latest Jobs</h3>
+        <section className="flex flex-col gap-4">
+          <h2 className="font-poppins! text-ink text-[15px] font-semibold">
+            Latest jobs
+          </h2>
           <JobList homepage="false" />
         </section>
-      </section>
+      </div>
     </>
   );
 };

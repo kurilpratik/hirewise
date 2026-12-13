@@ -1,16 +1,16 @@
 import React from "react";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/AppSidebar";
 import { Outlet } from "react-router-dom";
+
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 
 const DashboardLayout = () => {
   return (
-    <SidebarProvider>
+    <SidebarProvider className="bg-cream text-ink font-poppins">
       <AppSidebar />
-      <main className="relative w-full rounded-4xl border border-white bg-white py-2">
-        <SidebarTrigger className="block sm:hidden" />
+      <SidebarInset className="border-line min-w-0 rounded-2xl border bg-white text-sm md:peer-data-[variant=inset]:shadow-none">
         <Outlet />
-      </main>
+      </SidebarInset>
     </SidebarProvider>
   );
 };

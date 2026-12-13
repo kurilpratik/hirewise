@@ -12,7 +12,10 @@ const Feature = ({ title, desc, icon }) => (
 
 const Features = () => {
   return (
-    <section className="bg-secondary px-6 py-16 md:px-12">
+    <section
+      id="features"
+      className="bg-secondary scroll-mt-6 px-6 py-16 md:px-12"
+    >
       <div className="mx-auto max-w-6xl">
         <header className="mb-12">
           <h2 className="font-serif text-4xl leading-tight text-gray-900 md:text-5xl">

@@ -12,7 +12,8 @@ const Gallery = ({ images = [] }) => {
   return (
     <div className="relative w-full pb-24">
       <button
-        aria-label="previous"
+        type="button"
+        aria-label="Previous images"
         onClick={() => scrollBy(-1)}
         className="absolute top-1/2 left-3 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-2xl shadow-md sm:flex"
       >
@@ -30,7 +31,8 @@ const Gallery = ({ images = [] }) => {
           >
             <img
               src={src}
-              alt={`gallery-${i}`}
+              alt=""
+              loading="lazy"
               className="h-full w-full object-cover"
             />
           </div>
@@ -38,7 +40,8 @@ const Gallery = ({ images = [] }) => {
       </div>
 
       <button
-        aria-label="next"
+        type="button"
+        aria-label="Next images"
         onClick={() => scrollBy(1)}
         className="absolute top-1/2 right-3 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-2xl shadow-md sm:flex"
       >
