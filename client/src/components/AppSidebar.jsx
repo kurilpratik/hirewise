@@ -43,7 +43,7 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="inset" className="bg-cream px-2 py-4">
-      <SidebarHeader className="px-2">
+      <SidebarHeader className="pr-2 pl-12">
         <Logo className="text-[22px]" />
       </SidebarHeader>
 
@@ -101,19 +101,8 @@ export function AppSidebar() {
         </nav>
       </SidebarContent>
 
-      <SidebarFooter className="gap-4 px-2">
-        <Tokens consumed={39000} total={100000} />
-        <div className="flex items-center gap-2.5 px-1">
-          <div className="bg-brand flex size-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold text-white">
-            SR
-          </div>
-          <div className="min-w-0">
-            <div className="text-ink truncate text-[13px] font-medium">
-              {CURRENT_USER.name}
-            </div>
-            <div className="text-ink-muted text-xs">{CURRENT_USER.role}</div>
-          </div>
-        </div>
+      <SidebarFooter className="px-2">
+        <Tokens consumed={39000} total={100000} user={CURRENT_USER} />
       </SidebarFooter>
     </Sidebar>
   );

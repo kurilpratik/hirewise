@@ -1,5 +1,5 @@
 import React from "react";
-import Logo from "../Logo";
+import Reveal from "./Reveal";
 
 const ParallaxImage = () => {
   return (
@@ -12,14 +12,17 @@ const ParallaxImage = () => {
         }}
       />
 
-      {/* Optional overlay content */}
-      <div className="relative z-10 flex h-full items-center justify-center">
-        <p
-          aria-hidden="true"
-          className="text-4xl font-semibold text-white sm:text-8xl"
+      {/* Darkens the photo so the white text stays readable on any part of it. */}
+      <div className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
+
+      <div className="relative z-10 flex h-full items-center justify-center px-6">
+        <Reveal
+          as="p"
+          variant="zoom"
+          className="font-faustina max-w-4xl text-center text-4xl leading-tight text-white sm:text-6xl md:text-7xl"
         >
-          HireWise
-        </p>
+          Meet the right candidate <span className="italic">first</span>.
+        </Reveal>
       </div>
     </div>
   );

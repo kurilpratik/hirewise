@@ -218,3 +218,35 @@ h6 {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Landing page scroll reveal (see components/landing/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-variant="down"] {
+  transform: translateY(-12px);
+}
+.reveal[data-variant="fade"] {
+  transform: none;
+}
+.reveal[data-variant="zoom"] {
+  transform: scale(0.94);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-variant] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
