@@ -16,7 +16,7 @@ import { splitApplications } from "@/lib/match";
 import { cn } from "@/lib/utils";
 
 const statusPill = {
-  draft: "bg-warn-tint text-warn",
+  draft: "border border-line-strong bg-white text-ink-muted",
   active: "bg-match-tint text-match",
   open: "bg-match-tint text-match",
 };
@@ -120,7 +120,7 @@ const JobDetailsView = ({ id }) => {
           <button
             type="button"
             onClick={() => setTab("upload")}
-            className="bg-brand hover:bg-brand-hover flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-white"
+            className="bg-ink hover:bg-ink-soft flex h-10 items-center transition-colors gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-white"
           >
             <Upload className="size-4" aria-hidden="true" />
             Upload resumes
@@ -179,7 +179,7 @@ const JobDetailsView = ({ id }) => {
               <button
                 type="button"
                 onClick={() => setTab("upload")}
-                className="bg-brand hover:bg-brand-hover mt-2 h-10 rounded-lg px-4 text-[13px] font-medium text-white"
+                className="bg-ink hover:bg-ink-soft mt-2 h-10 transition-colors rounded-lg px-4 text-[13px] font-medium text-white"
               >
                 Upload resumes
               </button>

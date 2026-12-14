@@ -28,27 +28,27 @@ const HowItWorks = () => {
           </h2>
         </Reveal>
 
-        <ol className="grid grid-cols-1 border border-slate-900/15 md:grid-cols-3">
+        <ol className="bg-brand-deep grid grid-cols-1 overflow-hidden rounded-md md:grid-cols-3">
           {steps.map((step, i) => (
             <Reveal
               as="li"
               key={step.title}
               delay={i * 120}
-              className="border-slate-900/15 not-first:border-t md:not-first:border-t-0 md:not-first:border-l"
+              className="border-white/15 not-first:border-t md:not-first:border-t-0 md:not-first:border-l"
             >
-              <div className="group flex h-full flex-col px-6 py-8 transition-colors duration-300 hover:bg-white/50 md:px-8 md:py-10">
+              <div className="group flex h-full flex-col px-6 py-8 transition-colors duration-300 hover:bg-white/[0.06] md:px-8 md:py-10">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-faustina group-hover:text-primary text-6xl leading-none text-slate-300 italic transition-colors duration-300">
+                  <span className="font-faustina text-6xl leading-none text-white/35 italic transition-colors duration-300 group-hover:text-[#b9c0ff]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[11px] tracking-[0.2em] text-slate-500 uppercase">
+                  <span className="text-[11px] tracking-[0.2em] text-white/60 uppercase">
                     Step
                   </span>
                 </div>
-                <h3 className="font-faustina mt-12 text-2xl text-slate-900 md:mt-16">
+                <h3 className="font-faustina mt-12 text-2xl text-white md:mt-16">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-sm leading-relaxed text-white/75">
                   {step.desc}
                 </p>
               </div>

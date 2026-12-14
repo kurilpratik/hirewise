@@ -1,22 +1,14 @@
 import React, { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-import { formatDate, toneClasses, verdict } from "@/lib/match";
+import JobRowsTable from "@/components/JobRowsTable";
 import { cn } from "@/lib/utils";
 
 const ROWS = 8;
 const CHIPS = 6;
-const th = "text-ink-muted px-3.5 py-2.5 text-left text-xs font-medium";
-
-const statusPill = {
-  draft: "bg-warn-tint text-warn",
-  active: "bg-match-tint text-match",
-  closed: "bg-chip text-ink-muted",
-};
 
 /** Latest jobs, filterable by company. */
 export default function JobsTable({ jobs }) {
-  const navigate = useNavigate();
   const [company, setCompany] = useState(null);
 
   const companies = useMemo(() => {
@@ -116,105 +108,7 @@ export default function JobsTable({ jobs }) {
         )}
       </div>
 
-      <div className="border-line overflow-x-auto rounded-xl border">
-        <table className="w-full min-w-[620px] border-separate border-spacing-0 text-[13px]">
-          <thead className="bg-cream-deep">
-            <tr>
-              <th scope="col" className={cn(th, "w-[40%]")}>
-                Job
-              </th>
-              <th scope="col" className={cn(th, "w-[12%]")}>
-                Status
-              </th>
-              <th scope="col" className={cn(th, "w-[12%]")}>
-                Resumes
-              </th>
-              <th scope="col" className={cn(th, "w-[22%]")}>
-                Top match
-              </th>
-              <th scope="col" className={cn(th, "w-[14%]")}>
-                Created
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((job) => {
-              const cell = "border-line border-t px-3.5 py-3 align-middle";
-              const tone =
-                job.topScore != null
-                  ? toneClasses[verdict(job.topScore).tone]
-                  : null;
-              return (
-                <tr
-                  key={job._id}
-                  onClick={() => navigate(`/jobs/${job._id}`)}
-                  className="hover:bg-cream-deep cursor-pointer"
-                >
-                  <th scope="row" className={cn(cell, "text-left font-normal")}>
-                    <Link
-                      to={`/jobs/${job._id}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-ink block text-sm font-semibold hover:underline"
-                    >
-                      {job.title}
-                    </Link>
-                    <span className="text-ink-muted text-xs">
-                      {job.company}
-                    </span>
-                  </th>
-                  <td className={cell}>
-                    {job.status && (
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                          statusPill[job.status] || "bg-chip text-ink-muted",
-                        )}
-                      >
-                        {job.status}
-                      </span>
-                    )}
-                  </td>
-                  <td
-                    className={cn(
-                      cell,
-                      job.resumeCount
-                        ? "text-ink font-medium"
-                        : "text-ink-muted",
-                    )}
-                  >
-                    {job.resumeCount}
-                    {job.review.length > 0 && (
-                      <span className="text-warn block text-xs font-normal whitespace-nowrap">
-                        {job.review.length} to review
-                      </span>
-                    )}
-                  </td>
-                  <td className={cell}>
-                    {tone ? (
-                      <div className="flex items-center gap-2.5">
-                        <span className="min-w-9 font-semibold">
-                          {job.topScore}%
-                        </span>
-                        <div className="bg-chip h-1.5 flex-1 rounded-full">
-                          <div
-                            className={cn("h-1.5 rounded-full", tone.bar)}
-                            style={{ width: `${job.topScore}%` }}
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      <span className="text-ink-muted">—</span>
-                    )}
-                  </td>
-                  <td className={cn(cell, "text-ink-muted")}>
-                    {formatDate(job.createdAt)}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <JobRowsTable rows={rows} />
       {filtered.length > ROWS && (
         <p className="text-ink-muted text-xs">
           Showing {ROWS} of {filtered.length}.{" "}

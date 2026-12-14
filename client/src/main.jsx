@@ -6,6 +6,7 @@ import LandingPage from "./pages/LandingPage";
 import DashboardLayout from "./layouts/DashboardLayout";
 import HomePage from "./pages/HomePage";
 import JobsPage from "./pages/JobsPage";
+import NewJobPage from "./pages/NewJobPage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import ApplicationPage from "./pages/ApplicationPage";
 
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/home", element: <HomePage /> },
       { path: "/jobs", element: <JobsPage /> },
+      { path: "/jobs/new", element: <NewJobPage /> },
       { path: "/jobs/:id", element: <JobDetailsPage /> },
       { path: "/applications/:id", element: <ApplicationPage /> },
     ],

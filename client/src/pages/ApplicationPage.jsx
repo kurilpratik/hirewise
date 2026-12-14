@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ExternalLink,
   Minus,
+  Sparkles,
 } from "lucide-react";
 
 import TopBar from "@/components/TopBar";
@@ -213,7 +214,7 @@ const ApplicationView = ({ id }) => {
               href={resumeHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-ink hover:bg-ink-soft flex h-10 items-center gap-1.5 rounded-lg px-4 text-[13px] font-medium text-white"
+              className="bg-brand hover:bg-brand-hover flex transition-colors h-10 items-center gap-1.5 rounded-lg px-4 text-[13px] font-medium text-white"
             >
               <ExternalLink className="size-4" aria-hidden="true" />
               Open resume
@@ -232,8 +233,9 @@ const ApplicationView = ({ id }) => {
           )}
 
           {app.topReasonsToHire?.length > 0 && (
-            <section className="bg-brand-wash flex flex-col gap-2.5 rounded-xl p-5">
-              <h2 className="font-poppins! text-ink text-[15px] font-semibold">
+            <section className="border-ai-line bg-ai-wash flex flex-col gap-2.5 rounded-xl border p-5">
+              <h2 className="font-poppins! text-ink flex items-center gap-1.5 text-[15px] font-semibold">
+                <Sparkles className="text-ai size-4" aria-hidden="true" />
                 Why they fit
               </h2>
               <ol className="text-ink-soft flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed">
@@ -347,7 +349,11 @@ const ApplicationView = ({ id }) => {
               </a>
             )}
             {!problem && (
-              <p className="text-ink-muted text-xs">
+              <p className="text-ink-muted flex items-start gap-1.5 text-xs">
+                <Sparkles
+                  className="text-ai mt-0.5 size-3 shrink-0"
+                  aria-hidden="true"
+                />
                 Scored by AI on {formatDate(app.updatedAt || app.createdAt)}{" "}
                 against this job’s required skills.
               </p>

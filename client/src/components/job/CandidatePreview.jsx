@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 
 import { API_BASE } from "@/lib/api";
 import { resolveResumeUrl } from "@/lib/resumeUrl";
@@ -24,7 +24,7 @@ export default function CandidatePreview({ app, total }) {
   return (
     <aside
       aria-label="Candidate preview"
-      className="border-line bg-cream flex flex-col gap-[18px] rounded-xl border p-5 lg:sticky lg:top-4"
+      className="border-line bg-cream flex flex-col gap-[18px] rounded-xl border p-5 lg:sticky lg:top-22"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
@@ -57,7 +57,8 @@ export default function CandidatePreview({ app, total }) {
 
       {app.topReasonsToHire?.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h3 className="font-poppins! text-[13px] font-semibold">
+          <h3 className="font-poppins! flex items-center gap-1.5 text-[13px] font-semibold">
+            <Sparkles className="text-ai size-3.5" aria-hidden="true" />
             Why they fit
           </h3>
           <ul className="text-ink-soft flex list-disc flex-col gap-1.5 pl-[18px] text-[13px] leading-normal">
@@ -105,7 +106,7 @@ export default function CandidatePreview({ app, total }) {
       <div className="flex flex-wrap gap-2">
         <Link
           to={`/applications/${app._id}`}
-          className="bg-ink hover:bg-ink-soft flex h-10 flex-auto items-center justify-center rounded-lg px-4 text-[13px] font-medium text-white"
+          className="bg-brand hover:bg-brand-hover flex transition-colors h-10 flex-auto items-center justify-center rounded-lg px-4 text-[13px] font-medium text-white"
         >
           Open full profile
         </Link>

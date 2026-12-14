@@ -35,7 +35,7 @@ const Navbar = () => {
 
         <Link
           to="/home"
-          className="shrink-0 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          className="border-ai-line shrink-0 rounded-md border bg-ai-tint px-4 py-2 text-sm font-medium text-ai transition-colors hover:bg-ai-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai"
         >
           Start screening
         </Link>

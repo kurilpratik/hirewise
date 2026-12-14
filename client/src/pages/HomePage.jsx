@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import Stat from "@/components/Stat";
 import TopBar from "@/components/TopBar";
@@ -7,13 +7,25 @@ import NeedsAttention from "@/components/overview/NeedsAttention";
 import TopCandidates from "@/components/overview/TopCandidates";
 import useOverviewData from "@/components/overview/useOverviewData";
 import { Skeleton } from "@/components/ui/skeleton";
+import { weeklyTotals } from "@/lib/trend";
 
-const greeting = () => {
-  const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
+// Morning 5–12, afternoon 12–17, evening otherwise (late night included).
+const greetingAt = (date) => {
+  const h = date.getHours();
+  if (h >= 5 && h < 12) return "Good morning";
+  if (h >= 12 && h < 17) return "Good afternoon";
   return "Good evening";
 };
+
+/** The greeting for the user's local time, kept current while the page is open. */
+function useGreeting() {
+  const [greeting, setGreeting] = useState(() => greetingAt(new Date()));
+  useEffect(() => {
+    const id = setInterval(() => setGreeting(greetingAt(new Date())), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  return greeting;
+}
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -25,26 +37,40 @@ function Stats({ jobs }) {
   const review = jobs.reduce((n, j) => n + j.review.length, 0);
   const reviewJobs = jobs.filter((j) => j.review.length).length;
 
+  // Running totals over the last 12 weeks, from creation dates.
+  const ranked = jobs.flatMap((j) => j.ranked);
+  const reviewApps = jobs.flatMap((j) => j.review);
+  const trends = {
+    jobs: weeklyTotals(jobs),
+    resumes: weeklyTotals([...ranked, ...reviewApps]),
+    strong: weeklyTotals(ranked.filter((a) => a.score >= 75)),
+    review: weeklyTotals(reviewApps),
+  };
+
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <Stat
         label="Jobs"
+        trend={trends.jobs}
         value={jobs.length}
         note={`at ${plural(companies, "company", "companies")}`}
       />
       <Stat
         label="Resumes"
+        trend={trends.resumes}
         value={resumes}
         note={`across ${plural(jobsWithResumes, "job", "jobs")}`}
       />
       <Stat
         label="Strong matches"
+        trend={trends.strong}
         value={strong}
         note="scored 75% or more"
         tone="match"
       />
       <Stat
         label="Need review"
+        trend={trends.review}
         value={review}
         note={
           review ? `in ${plural(reviewJobs, "job", "jobs")}` : "nothing pending"
@@ -57,6 +83,7 @@ function Stats({ jobs }) {
 
 const HomePage = () => {
   const { jobs, error } = useOverviewData();
+  const greeting = useGreeting();
 
   return (
     <>
@@ -64,7 +91,7 @@ const HomePage = () => {
         heading={
           <>
             <h1 className="text-ink m-0 text-[28px] leading-tight font-semibold">
-              {greeting()}, Shambhavi
+              {greeting}, Shambhavi
             </h1>
             <p className="text-ink-muted mt-0.5 text-sm">
               Here’s what’s happening across your hiring pipelines.

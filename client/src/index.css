@@ -24,6 +24,8 @@
   --color-brand-tint: #eef0fe;
   --color-brand-wash: #f7f8ff;
   --color-brand-bar: #7480f0;
+  /* Deep brand blue: the dashboard sidebar and dark landing cards. */
+  --color-brand-deep: #27318c;
   --color-match: #1d6b43;
   --color-match-bar: #2e8b5a;
   --color-match-tint: #e3f3ea;
@@ -32,6 +34,38 @@
   --color-warn-tint: #fdf0d8;
   --color-warn-wash: #fffaee;
   --color-warn-line: #f3ddb0;
+
+  /* AI accent: the landing page's pink (--secondary / --secondary-foreground).
+     Used only for things the AI does: credits, drafting, reasons to hire. */
+  --color-ai: oklch(0.401 0.17 325.612);
+  --color-ai-hover: oklch(0.34 0.15 325.612);
+  --color-ai-bar: oklch(0.62 0.19 325);
+  --color-ai-tint: oklch(0.952 0.037 318.852);
+  --color-ai-wash: oklch(0.982 0.014 318.852);
+  --color-ai-line: oklch(0.89 0.06 320);
+}
+
+/* Dashboard palette: cool neutrals instead of the landing page's cream.
+   DashboardLayout adds this class to <html> while it is mounted, so dialogs
+   and menus rendered in portals get it too. */
+html.theme-dashboard {
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-ink-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-cream: #f8fafc;
+  --color-cream-deep: #f8fafc;
+  --color-chip: #f1f5f9;
+  --color-nav-active: #eef0fe;
+  --background: #f8fafc;
+  /* Deep blue sidebar, a darker shade of the brand indigo. */
+  --sidebar: var(--color-brand-deep);
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: rgb(255 255 255 / 0.14);
+  --sidebar-border: rgb(255 255 255 / 0.14);
+  --ring: #7480f0;
+  --sidebar-ring: #7480f0;
 }
 
 :root {

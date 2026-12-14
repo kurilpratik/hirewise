@@ -32,10 +32,15 @@ export default function useOverviewData() {
         );
 
         const summarised = jobs.map((job) => {
-          const { ranked = [], review = [] } = appsByJob.get(job._id) || {};
+          const fetched = appsByJob.get(job._id);
+          const { ranked = [], review = [] } = fetched || {};
           return {
             ...job,
-            resumeCount: job.applications?.length || 0,
+            // Count the fetched records when we have them: a job's own
+            // `applications` list can miss resumes that do exist.
+            resumeCount: fetched
+              ? ranked.length + review.length
+              : job.applications?.length || 0,
             ranked,
             review,
             topScore: ranked[0]?.score ?? null,

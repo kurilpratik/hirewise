@@ -1,8 +1,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Plus, Search } from "lucide-react";
 
-import AddJob from "@/components/AddJob";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { getJSON } from "@/lib/api";
 
@@ -137,8 +136,9 @@ function JobSearch() {
  * heading: shown in place of the breadcrumbs (e.g. the Overview greeting).
  */
 export default function TopBar({ crumbs = [], heading, actions }) {
+  const { pathname } = useLocation();
   return (
-    <div className="border-line flex flex-wrap items-center gap-3 border-b px-5 py-3.5 md:px-7">
+    <div className="border-line sticky top-0 z-20 flex flex-wrap items-center gap-3 border-b bg-white px-5 py-3.5 md:px-7">
       <SidebarTrigger className="md:hidden" />
       {heading ? (
         <div className="min-w-0 flex-1">{heading}</div>
@@ -173,17 +173,15 @@ export default function TopBar({ crumbs = [], heading, actions }) {
       )}
       {actions}
       <JobSearch />
-      <AddJob
-        trigger={
-          <button
-            type="button"
-            className="bg-ink hover:bg-ink-soft flex h-[38px] items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-white"
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            New job
-          </button>
-        }
-      />
+      {pathname !== "/jobs/new" && (
+        <Link
+          to="/jobs/new"
+          className="bg-brand hover:bg-brand-hover flex h-[38px] items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-white transition-colors"
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          New job
+        </Link>
+      )}
     </div>
   );
 }
