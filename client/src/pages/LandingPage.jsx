@@ -2,6 +2,7 @@ import React from "react";
 import { Navbar, Hero } from "../components/landing";
 import Gallery from "@/components/landing/Gallery";
 import Features from "@/components/landing/Features";
+import HowItWorks from "@/components/landing/HowItWorks";
 import ParallaxImage from "@/components/landing/ParallaxImage";
 import Footer from "@/components/landing/Footer";
 
@@ -19,6 +20,7 @@ const LandingPage = () => {
       <main>
         <Hero />
         <Gallery images={galleryImages} />
+        <HowItWorks />
         <Features />
         <ParallaxImage />
         <Footer />
